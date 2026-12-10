@@ -13,8 +13,17 @@
 
   <header id="main-header">
     <a href="index.html">La Trastienda</a>
-    <button type="button" aria-label="Buscar">🔍</button>
-    <button type="button" aria-label="Abrir menú">☰</button>
+    <button type="button" aria-label="Buscar">
+      <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-4-4"></path>
+      </svg>
+    </button>
+    <button type="button" popovertarget="menu-drawer" aria-label="Abrir menú">
+      <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
   </header>
 
   <main id="home-main">
@@ -25,29 +34,37 @@
       <h2>Novedades</h2>
 
       <article class="card" id="novedad-1">
-        <span class="badge">Más vendido</span>
+        <span class="badge badge--featured">Más vendido</span>
+        <img class="card-cover" src="img/portada-paciente.svg" alt="Portada de La paciente silenciosa" width="200" height="300">
         <h3 class="card-title"><a href="detalle.html">La paciente silenciosa</a></h3>
         <p class="card-author">Alex Michaelides</p>
         <p class="card-price">19,90 €</p>
+        <button type="button" class="btn-agregar" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
       </article>
 
       <article class="card" id="novedad-2">
         <span class="badge"></span>
+        <img class="card-cover" src="img/portada-silencio.svg" alt="Portada de El silencio de la ciudad blanca" width="200" height="300">
         <h3 class="card-title"><a href="detalle.html">El silencio de la ciudad blanca</a></h3>
         <p class="card-author">Eva García Sáenz de Urturi</p>
         <p class="card-price">20,90 €</p>
+        <button type="button" class="btn-agregar" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
       </article>
 
       <article class="card" id="novedad-3">
+        <img class="card-cover" src="img/portada-reina.svg" alt="Portada de Reina roja" width="200" height="300">
         <h3 class="card-title"><a href="detalle.html">Reina roja</a></h3>
         <p class="card-author">Juan Gómez-Jurado</p>
         <p class="card-price">21,90 €</p>
+        <button type="button" class="btn-agregar" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
       </article>
 
       <article class="card" id="novedad-4">
+        <img class="card-cover" src="img/portada-mentiroso.svg" alt="Portada de El mentiroso" width="200" height="300">
         <h3 class="card-title"><a href="detalle.html">El mentiroso</a></h3>
         <p class="card-author">Mikel Santiago</p>
         <p class="card-price">18,90 €</p>
+        <button type="button" class="btn-agregar" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
       </article>
     </section>
 
@@ -55,26 +72,29 @@
       <h2>Recomendados</h2>
 
       <article class="card" id="recomendado-1">
+        <img class="card-cover" src="img/portada-silencio.svg" alt="Portada de El silencio de la ciudad blanca" width="200" height="300">
         <h3 class="card-title"><a href="detalle.html">El silencio de la ciudad blanca</a></h3>
         <p class="card-author">Eva García Sáenz de Urturi</p>
         <p class="card-price">20,90 €</p>
-        <button type="button" class="btn-agregar">Añadir a la cesta</button>
+        <button type="button" class="btn-agregar" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
       </article>
 
       <article class="card" id="recomendado-2">
         <span class="badge badge--warning">Últimas unidades</span>
+        <img class="card-cover" src="img/portada-cicatriz.svg" alt="Portada de Cicatriz" width="200" height="300">
         <h3 class="card-title"><a href="detalle.html">Cicatriz</a></h3>
         <p class="card-author">Juan Gómez-Jurado</p>
         <p class="card-price">19,90 €</p>
-        <button type="button" class="btn-agregar">Añadir a la cesta</button>
+        <button type="button" class="btn-agregar" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
       </article>
 
       <article class="card" id="recomendado-3">
         <span class="badge"></span>
+        <img class="card-cover" src="img/portada-chica-tren.svg" alt="Portada de La chica del tren" width="200" height="300">
         <h3 class="card-title"><a href="detalle.html">La chica del tren</a></h3>
         <p class="card-author">Paula Hawkins</p>
         <p class="card-price">17,90 €</p>
-        <button type="button" class="btn-agregar">Añadir a la cesta</button>
+        <button type="button" class="btn-agregar" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
       </article>
     </section>
   </main>
@@ -87,6 +107,28 @@
       <li><a href="perfil.html">Perfil</a></li>
     </ul>
   </nav>
+
+  <!-- Menú lateral (Overlay_Menu_Drawer) -->
+  <aside id="menu-drawer" popover class="drawer" aria-label="Menú lateral">
+    <button type="button" popovertarget="menu-drawer" popovertargetaction="hide" aria-label="Cerrar menú">✕</button>
+    <p class="drawer-title">La Trastienda</p>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="explorar.html">Explorar</a></li>
+      <li><a href="carrito.html">Cesta</a></li>
+      <li><a href="perfil.html">Perfil</a></li>
+    </ul>
+  </aside>
+
+  <!-- Ventana modal de confirmación -->
+  <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+    <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+    <p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
+    <a href="carrito.html">Ir a la cesta</a>
+    <form method="dialog">
+      <button type="submit">Seguir comprando</button>
+    </form>
+  </dialog>
 
 </body>
 </html>
