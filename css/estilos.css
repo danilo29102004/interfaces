@@ -1,11 +1,11 @@
-@layer base, components, utilities;
+@layer base, components, utilities;  /* ORDEN DE CAPAS: base < components < utilities */
 
 /* S6 · Reset universal: el width incluye padding y borde */
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
-:root {
+:root {  /* ===== 1. TOKENS: colores, tipografía, radios, sombras y capas ===== */
   --color-primary-50: #eff6ff;
   --color-primary-100: #dbeafe;
   --color-primary-200: #bfdbfe;
@@ -71,7 +71,7 @@
   --bg-backdrop: rgb(15 23 42 / 0.55);
 }
 
-@layer base {
+@layer base {  /* ===== 2. BASE: estilos generales de etiquetas ===== */
   :where(h1, h2, h3, p) {
     margin-block: 0 0.5em;
   }
@@ -172,7 +172,7 @@
   }
 }
 
-@layer components {
+@layer components {  /* ===== 3. COMPONENTES ===== */
   /* S8 · Cabecera sticky */
   header {
     position: sticky;
@@ -242,7 +242,7 @@
     }
   }
 
-  .card {
+  .card {  /* --- Tarjeta de libro --- */
     position: relative;   /* S8 · Marco de referencia para el badge */
     isolation: isolate;   /* S8 · Contexto de apilamiento propio */
     background-color: var(--bg-surface);
@@ -380,7 +380,7 @@
     font-weight: 700;
   }
 
-  .tarjeta-articulo {
+  .tarjeta-articulo {  /* --- Carrito: artículos, cantidad y resumen --- */
     display: flex;
     gap: 1rem;
 
@@ -431,7 +431,7 @@
     }
   }
 
-  nav {
+  nav {  /* --- Barra de navegación inferior --- */
     background-color: var(--bg-surface);
     border-top: 1px solid var(--border-subtle);
 
@@ -541,7 +541,7 @@
   }
 
   /* S9 · Ficha 04_Detalle_Libro */
-  .book-cover-wrap {
+  .book-cover-wrap {  /* --- Ficha detalle.html --- */
     position: relative;
     isolation: isolate;
     width: fit-content;
@@ -597,7 +597,7 @@
   }
 }
 
-@layer utilities {
+@layer utilities {  /* ===== 4. UTILIDADES ===== */
   .text-primary {
     color: var(--brand);
   }
