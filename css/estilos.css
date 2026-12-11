@@ -1,11 +1,20 @@
-@layer base, components, utilities;  /* ORDEN DE CAPAS: base < components < utilities */
+/* ==================================================
+   0. ORDEN DE LAS CAPAS (base < components < utilities)
+   ================================================== */
+@layer base, components, utilities;
 
+/* ==================================================
+   1. RESET
+   ================================================== */
 /* S6 · Reset universal: el width incluye padding y borde */
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
-:root {  /* ===== 1. TOKENS: colores, tipografía, radios, sombras y capas ===== */
+/* ==================================================
+   2. TOKENS: colores, tipografía, radios, sombras y capas
+   ================================================== */
+:root {
   --color-primary-50: #eff6ff;
   --color-primary-100: #dbeafe;
   --color-primary-200: #bfdbfe;
@@ -71,7 +80,10 @@
   --bg-backdrop: rgb(15 23 42 / 0.55);
 }
 
-@layer base {  /* ===== 2. BASE: estilos generales de etiquetas ===== */
+/* ==================================================
+   3. BASE: estilos generales de etiquetas
+   ================================================== */
+@layer base {
   :where(h1, h2, h3, p) {
     margin-block: 0 0.5em;
   }
@@ -172,7 +184,11 @@
   }
 }
 
-@layer components {  /* ===== 3. COMPONENTES ===== */
+/* ==================================================
+   4. COMPONENTES
+   ================================================== */
+@layer components {
+  /* ---------- Cabecera ---------- */
   /* S8 · Cabecera sticky */
   header {
     position: sticky;
@@ -196,6 +212,7 @@
     }
   }
 
+  /* ---------- Iconos y botones de solo icono ---------- */
   /* S7 · Iconos SVG en línea */
   .icon {
     display: inline-block;
@@ -225,6 +242,7 @@
     }
   }
 
+  /* ---------- Textos y títulos de sección ---------- */
   .intro {
     color: var(--text-muted);
   }
@@ -242,7 +260,8 @@
     }
   }
 
-  .card {  /* --- Tarjeta de libro --- */
+  /* ---------- Tarjeta de libro (.card) ---------- */
+  .card {
     position: relative;   /* S8 · Marco de referencia para el badge */
     isolation: isolate;   /* S8 · Contexto de apilamiento propio */
     background-color: var(--bg-surface);
@@ -317,6 +336,7 @@
     background-color: var(--color-primary-50);
   }
 
+  /* ---------- Portadas ---------- */
   /* S7 · Portadas sin deformar (reutilizable fuera de .card) */
   .card-cover {
     width: 100%;
@@ -326,6 +346,7 @@
     background-color: var(--color-neutral-100);
   }
 
+  /* ---------- Badges ---------- */
   /* S7 · Badge en forma de píldora con degradado */
   .badge {
     --badge-from: var(--color-primary-500);
@@ -364,6 +385,7 @@
     background-color: currentColor;
   }
 
+  /* ---------- Botones de compra ---------- */
   /* S6 · Botones de compra con área táctil mínima de 44 px */
   .btn-agregar,
   .btn-primary {
@@ -380,7 +402,8 @@
     font-weight: 700;
   }
 
-  .tarjeta-articulo {  /* --- Carrito: artículos, cantidad y resumen --- */
+  /* ---------- Carrito: artículos, cantidad y resumen ---------- */
+  .tarjeta-articulo {
     display: flex;
     gap: 1rem;
 
@@ -431,7 +454,8 @@
     }
   }
 
-  nav {  /* --- Barra de navegación inferior --- */
+  /* ---------- Barra de navegación inferior ---------- */
+  nav {
     background-color: var(--bg-surface);
     border-top: 1px solid var(--border-subtle);
 
@@ -481,6 +505,7 @@
     }
   }
 
+  /* ---------- Menú lateral (popover) ---------- */
   /* S8 · Menú lateral con popover */
   .drawer {
     position: fixed;
@@ -521,6 +546,7 @@
     }
   }
 
+  /* ---------- Ventana modal (dialog) ---------- */
   /* S8 · Ventana modal con <dialog> */
   .modal {
     max-width: min(90vw, 350px);
@@ -540,8 +566,9 @@
     }
   }
 
+  /* ---------- Ficha detalle.html ---------- */
   /* S9 · Ficha 04_Detalle_Libro */
-  .book-cover-wrap {  /* --- Ficha detalle.html --- */
+  .book-cover-wrap {
     position: relative;
     isolation: isolate;
     width: fit-content;
@@ -597,7 +624,10 @@
   }
 }
 
-@layer utilities {  /* ===== 4. UTILIDADES ===== */
+/* ==================================================
+   5. UTILIDADES
+   ================================================== */
+@layer utilities {
   .text-primary {
     color: var(--brand);
   }
